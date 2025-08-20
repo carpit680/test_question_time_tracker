@@ -108,8 +108,8 @@ export default function Home() {
 	}, [questions]);
 
 	return (
-		<div className='h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 overflow-y-auto'>
-			<div className='max-w-4xl mx-auto h-full flex flex-col'>
+		<div className='min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4'>
+			<div className='max-w-4xl mx-auto'>
 				{/* Header */}
 				<div className='text-center mb-8'>
 					<h1 className='text-4xl font-bold text-gray-800 mb-2'>
@@ -121,16 +121,14 @@ export default function Home() {
 				</div>
 
 				{/* Main Timer */}
-				<div className='bg-white rounded-2xl shadow-lg p-8 mb-6 flex-1 flex items-center justify-center'>
-					<div className='w-full'>
-						<Timer
-							isActive={isActive}
-							currentQuestion={currentQuestion}
-							onStart={startQuestion}
-							onFinish={finishAndStartNext}
-							onStop={finishQuestionAndStopVoice}
-						/>
-					</div>
+				<div className='bg-white rounded-2xl shadow-lg p-8 mb-6'>
+					<Timer
+						isActive={isActive}
+						currentQuestion={currentQuestion}
+						onStart={startQuestion}
+						onFinish={finishAndStartNext}
+						onStop={finishQuestionAndStopVoice}
+					/>
 				</div>
 
 				{/* Voice Mode Toggle */}
