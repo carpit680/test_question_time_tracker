@@ -100,7 +100,7 @@ export default function Timer({
 					<button
 						onClick={onStart}
 						className='px-8 py-4 bg-green-500 text-white rounded-lg font-semibold text-lg hover:bg-green-600 transition-colors shadow-lg'>
-						Start Question
+						Start Question (Space)
 					</button>
 				) : (
 					<>
@@ -128,16 +128,29 @@ export default function Timer({
 						<button
 							onClick={onFinish}
 							className='px-12 py-6 bg-blue-500 text-white rounded-xl font-bold text-2xl hover:bg-blue-600 transition-colors shadow-xl'>
-							Next Question
+							Next Question (Space)
 						</button>
 					</>
 				)}
 			</div>
 
+			{!isActive && (
+				<div className='mt-4 text-sm text-gray-500'>
+					⌨️ Press{" "}
+					<kbd className='px-2 py-1 bg-gray-200 rounded text-xs font-mono'>
+						Space
+					</kbd>{" "}
+					to start
+				</div>
+			)}
+
 			{isActive && (
 				<div className='mt-4 text-sm text-gray-500'>
-					💡 Tip: Click "Next Question" to move to the next question, or say
-					"Done" in voice mode
+					💡 Tip: Click "Next Question" to move to the next question, say "Done"
+					in voice mode, or press{" "}
+					<kbd className='px-2 py-1 bg-gray-200 rounded text-xs font-mono'>
+						Space
+					</kbd>
 				</div>
 			)}
 		</div>

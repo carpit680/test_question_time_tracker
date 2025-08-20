@@ -104,7 +104,7 @@ export default function Stats({ questions, totalTime }: StatsProps) {
 									  ) / 10
 									: 0}
 							</div>
-							<div className='text-sm text-orange-800'>Questions/Hour</div>
+							<div className='text-sm text-orange-800'>Questions / Hour</div>
 						</div>
 					</div>
 

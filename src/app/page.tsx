@@ -101,6 +101,32 @@ export default function Home() {
 		}
 	};
 
+	// Handle keyboard events
+	useEffect(() => {
+		const handleKeyDown = (event: KeyboardEvent) => {
+			// Only handle space bar
+			if (event.code === "Space") {
+				event.preventDefault(); // Prevent page scrolling
+
+				if (!isActive) {
+					// Timer is not active, start a new question
+					startQuestion();
+				} else {
+					// Timer is active, move to next question
+					finishAndStartNext();
+				}
+			}
+		};
+
+		// Add event listener
+		window.addEventListener("keydown", handleKeyDown);
+
+		// Cleanup
+		return () => {
+			window.removeEventListener("keydown", handleKeyDown);
+		};
+	}, [isActive]); // Depend on isActive to ensure the handler updates when state changes
+
 	// Calculate total time
 	useEffect(() => {
 		const total = questions.reduce((sum, q) => sum + (q.duration || 0), 0);
